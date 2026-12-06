@@ -154,31 +154,6 @@
             transform: rotate(180deg);
         }
 
-        /* 自訂優雅下拉選單與表單控件 */
-        .form-input {
-            background-color: #faf8f5;
-            border: 1px solid rgba(141, 163, 153, 0.38);
-            border-radius: 12px;
-            color: #3a3835;
-            transition: all 0.25s ease;
-        }
-
-        .form-input:focus {
-            outline: none;
-            background-color: #ffffff;
-            border-color: #d4a373;
-            box-shadow: 0 0 0 3px rgba(212, 163, 115, 0.16);
-        }
-
-        select.form-input {
-            appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23d4a373' stroke-width='1.75'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19.5 8.25l-7.5 7.5-7.5-7.5'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 1rem center;
-            background-size: 1.1rem;
-            padding-right: 2.75rem;
-        }
-
         /* 滾動淡入動畫 */
         .reveal-up {
             opacity: 0;
@@ -211,7 +186,7 @@
                 Pu<span class="text-morandi-gold mx-0.5">&amp;</span>Rosy
             </a>
 
-            <!-- 右側導航連結 (RWD 緊湊不換行) -->
+            <!-- 右側導航連結 (RWD 緊湊不換行，已移除出席回函) -->
             <nav aria-label="主要導覽" class="flex items-center space-x-4 sm:space-x-8 text-xs sm:text-sm tracking-widest font-medium">
                 <a href="#about" class="text-morandi-charcoal hover:text-morandi-gold transition-colors py-2 no-wrap">
                     關於我們
@@ -219,8 +194,8 @@
                 <a href="#details" class="text-morandi-charcoal hover:text-morandi-gold transition-colors py-2 no-wrap">
                     婚禮詳情
                 </a>
-                <a href="#rsvp" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-morandi-gold/15 border border-morandi-gold/40 text-morandi-charcoal hover:bg-morandi-gold hover:text-white transition-all duration-300 no-wrap">
-                    出席回函
+                <a href="#transport-card" class="px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-morandi-gold/15 border border-morandi-gold/40 text-morandi-charcoal hover:bg-morandi-gold hover:text-white transition-all duration-300 no-wrap">
+                    交通指引
                 </a>
             </nav>
         </div>
@@ -307,7 +282,7 @@
                     Counting Down to Forever
                 </p>
                 <p class="text-xs tracking-[0.2em] text-morandi-muted mb-7">
-                    距離 2027年3月6日 12:00 午宴開席還有
+                    距離 2027年3月6日 11:00 午宴入場還有
                 </p>
 
                 <!-- 4 張獨立白色微光卡片 -->
@@ -404,23 +379,23 @@
                             <span class="no-wrap">2027年3月6日</span> <span class="no-wrap">（星期六）</span>
                         </p>
                         <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-4 text-xs sm:text-sm text-morandi-muted bg-morandi-ivory px-4 py-2.5 rounded-xl border border-morandi-gold/15">
-                            <span class="no-wrap"><strong class="text-morandi-charcoal font-medium">11:30</strong> 迎賓酒會</span>
+                            <span class="no-wrap">午宴 <strong class="text-morandi-charcoal font-medium">11:00</strong> 入場</span>
                             <span class="hidden sm:inline text-morandi-gold">|</span>
-                            <span class="no-wrap"><strong class="text-morandi-charcoal font-medium">12:00</strong> 午宴準時開席</span>
+                            <span class="no-wrap"><strong class="text-morandi-charcoal font-medium">12:00</strong> 準時開席</span>
                         </div>
 
                         <div class="pt-4 border-t border-morandi-gold/15 mt-4 space-y-1.5">
                             <p class="text-base sm:text-lg font-medium tracking-wider text-morandi-charcoal">
-                                <span class="no-wrap">台北寒舍艾美酒店</span> <span class="no-wrap">3樓 翡翠廳</span>
+                                <span class="no-wrap">嘉義長榮文苑酒店</span> <span class="no-wrap">宴會廳</span>
                             </p>
                             <p class="text-xs sm:text-sm text-morandi-muted">
-                                <span class="no-wrap">台北市信義區松仁路38號</span>
+                                <span class="no-wrap">嘉義縣太保市故宮大道777號</span>
                             </p>
                         </div>
 
                         <!-- 地圖連結按鈕 -->
                         <div class="pt-3">
-                            <a href="https://maps.google.com/?q=台北市信義區松仁路38號" target="_blank" rel="noopener noreferrer"
+                            <a href="https://maps.google.com/?q=嘉義縣太保市故宮大道777號" target="_blank" rel="noopener noreferrer"
                                class="inline-flex items-center gap-1.5 text-xs tracking-widest text-morandi-goldDark hover:text-white border border-morandi-gold/50 hover:bg-morandi-gold px-4 py-2 rounded-full transition-all duration-300">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
@@ -459,7 +434,7 @@
                         </div>
                         <!-- 柔杏色 -->
                         <div class="flex flex-col items-center">
-                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-inner border-2 border-white ring-1 ring-morandi-gold/30" style="background-color: #dfd0bc;"></div>
+                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-inner border-2 border-white ring-1 ring-morandi-gold/30" style="background-color: #ebd3b8;"></div>
                             <span class="text-xs font-medium text-morandi-charcoal mt-2.5 tracking-wider no-wrap">柔杏色</span>
                             <span class="font-en text-[11px] text-morandi-muted uppercase tracking-wider">Soft Apricot</span>
                         </div>
@@ -477,7 +452,7 @@
                 </article>
 
                 <!-- V-Card 3：交通指引 (互動式摺疊面板 Accordion + 嚴格 no-wrap 優化) -->
-                <article class="v-card p-6 sm:p-9 reveal-up">
+                <article id="transport-card" class="v-card p-6 sm:p-9 reveal-up scroll-mt-24">
                     <div class="text-center mb-6">
                         <div class="w-12 h-12 rounded-full bg-morandi-gold/12 border border-morandi-gold/30 flex items-center justify-center mx-auto mb-4 text-morandi-goldDark">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -496,13 +471,13 @@
                     <!-- 摺疊式面板列表 (預設全部收合) -->
                     <div class="space-y-3" id="transport-accordion">
                         
-                        <!-- 摺疊項目 1：捷運與大眾運輸 -->
+                        <!-- 摺疊項目 1：高鐵 / 接駁車 -->
                         <div class="accordion-item rounded-2xl border border-morandi-gold/25 bg-morandi-ivory/80 overflow-hidden">
                             <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-morandi-gold/5 transition-colors" aria-expanded="false">
                                 <div class="flex items-center gap-3">
                                     <span class="w-2 h-2 rounded-full bg-morandi-sage"></span>
                                     <span class="text-sm sm:text-base font-medium text-morandi-charcoal tracking-wider">
-                                        捷運與大眾運輸
+                                        高鐵 / 接駁車
                                     </span>
                                 </div>
                                 <svg class="accordion-chevron w-4 h-4 text-morandi-goldDark flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -511,31 +486,25 @@
                             </button>
                             <div class="accordion-content">
                                 <div class="accordion-inner">
-                                    <div class="px-5 pb-5 pt-1 text-xs sm:text-sm text-morandi-muted leading-relaxed space-y-3 border-t border-morandi-gold/15">
-                                        <div>
-                                            <p class="font-medium text-morandi-charcoal mb-1">・台北捷運板南線（藍線）：</p>
-                                            <p>
-                                                搭乘至 <span class="no-wrap text-morandi-charcoal font-medium">捷運市政府站</span>，由 <span class="no-wrap text-morandi-charcoal font-medium">3號出口</span> 出站，沿忠孝東路五段右轉松仁路，步行約 5 分鐘即可抵達 <span class="no-wrap text-morandi-charcoal font-medium">台北寒舍艾美酒店</span>（鄰近 <span class="no-wrap">微風松高</span> 與 <span class="no-wrap">信義威秀影城</span>）。
-                                            </p>
-                                        </div>
-                                        <div>
-                                            <p class="font-medium text-morandi-charcoal mb-1">・台北捷運淡水信義線（紅線）：</p>
-                                            <p>
-                                                搭乘至 <span class="no-wrap text-morandi-charcoal font-medium">捷運象山站</span>，由 <span class="no-wrap text-morandi-charcoal font-medium">1號出口</span> 出站，步行約 8 分鐘即可到達會場。
-                                            </p>
-                                        </div>
+                                    <div class="px-5 pb-5 pt-1 text-xs sm:text-sm text-morandi-muted leading-relaxed space-y-2.5 border-t border-morandi-gold/15">
+                                        <p>
+                                            搭乘高鐵至 <span class="no-wrap text-morandi-charcoal font-medium">高鐵嘉義站</span>，轉乘計程車約 5 分鐘可達 <span class="no-wrap text-morandi-charcoal font-medium">嘉義長榮文苑酒店</span>。
+                                        </p>
+                                        <p>
+                                            或於高鐵站轉乘 <span class="no-wrap text-morandi-charcoal font-medium">台灣好行故宮南院線</span>／<span class="no-wrap text-morandi-charcoal font-medium">嘉義客運 BRT</span> 至 <span class="no-wrap text-morandi-charcoal font-medium">故宮南院站</span> 下車，步行約 3 分鐘即可抵達飯店。
+                                        </p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 摺疊項目 2：自行開車與停車資訊 -->
+                        <!-- 摺疊項目 2：自行開車與停車 -->
                         <div class="accordion-item rounded-2xl border border-morandi-gold/25 bg-morandi-ivory/80 overflow-hidden">
                             <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-morandi-gold/5 transition-colors" aria-expanded="false">
                                 <div class="flex items-center gap-3">
                                     <span class="w-2 h-2 rounded-full bg-morandi-gold"></span>
                                     <span class="text-sm sm:text-base font-medium text-morandi-charcoal tracking-wider">
-                                        自行開車與停車資訊
+                                        自行開車與停車
                                     </span>
                                 </div>
                                 <svg class="accordion-chevron w-4 h-4 text-morandi-goldDark flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -546,15 +515,21 @@
                                 <div class="accordion-inner">
                                     <div class="px-5 pb-5 pt-1 text-xs sm:text-sm text-morandi-muted leading-relaxed space-y-3 border-t border-morandi-gold/15">
                                         <div>
-                                            <p class="font-medium text-morandi-charcoal mb-1">・導航設定地址：</p>
+                                            <p class="font-medium text-morandi-charcoal mb-1">・國道1號（中山高）：</p>
                                             <p>
-                                                請設定導航至 <span class="no-wrap text-morandi-charcoal font-medium">台北市信義區松仁路38號</span>（<span class="no-wrap text-morandi-charcoal font-medium">台北寒舍艾美酒店</span> 地下停車場入口位於松仁路上）。
+                                                下 <span class="no-wrap text-morandi-charcoal font-medium">水上交流道</span> 往朴子方向接 <span class="no-wrap text-morandi-charcoal font-medium">168縣道</span>（嘉朴公路），右轉 <span class="no-wrap text-morandi-charcoal font-medium">故宮大道</span> 直行即可抵達 <span class="no-wrap text-morandi-charcoal font-medium">嘉義縣太保市故宮大道777號</span>。
                                             </p>
                                         </div>
                                         <div>
-                                            <p class="font-medium text-morandi-charcoal mb-1">・賓客停車折抵：</p>
+                                            <p class="font-medium text-morandi-charcoal mb-1">・國道3號（福爾摩沙高）：</p>
                                             <p>
-                                                參與婚禮午宴之貴賓可享免費停車折抵 4 小時，離場前請至 <span class="no-wrap text-morandi-charcoal font-medium">3樓 翡翠廳</span> 接待處消磁。
+                                                下 <span class="no-wrap text-morandi-charcoal font-medium">水上系統交流道</span> 接 <span class="no-wrap text-morandi-charcoal font-medium">台82線快速道路</span> 往西，於 <span class="no-wrap text-morandi-charcoal font-medium">祥和交流道</span> 下，右轉 <span class="no-wrap text-morandi-charcoal font-medium">學府路二段</span> 接 <span class="no-wrap text-morandi-charcoal font-medium">故宮大道</span>。
+                                            </p>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium text-morandi-charcoal mb-1">・賓客專屬停車：</p>
+                                            <p>
+                                                飯店備有地下專屬停車場，供參與婚禮午宴之賓客免費停車。
                                             </p>
                                         </div>
                                     </div>
@@ -562,13 +537,13 @@
                             </div>
                         </div>
 
-                        <!-- 摺疊項目 3：高鐵與台鐵轉乘 -->
+                        <!-- 摺疊項目 3：臺鐵轉乘 -->
                         <div class="accordion-item rounded-2xl border border-morandi-gold/25 bg-morandi-ivory/80 overflow-hidden">
                             <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-morandi-gold/5 transition-colors" aria-expanded="false">
                                 <div class="flex items-center gap-3">
                                     <span class="w-2 h-2 rounded-full bg-morandi-sage"></span>
                                     <span class="text-sm sm:text-base font-medium text-morandi-charcoal tracking-wider">
-                                        高鐵與台鐵轉乘指南
+                                        臺鐵轉乘
                                     </span>
                                 </div>
                                 <svg class="accordion-chevron w-4 h-4 text-morandi-goldDark flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -579,7 +554,7 @@
                                 <div class="accordion-inner">
                                     <div class="px-5 pb-5 pt-1 text-xs sm:text-sm text-morandi-muted leading-relaxed space-y-2 border-t border-morandi-gold/15">
                                         <p>
-                                            外縣市親友可搭乘高鐵或台鐵至 <span class="no-wrap text-morandi-charcoal font-medium">南港車站</span> 或 <span class="no-wrap text-morandi-charcoal font-medium">台北車站</span>，轉乘捷運板南線至 <span class="no-wrap text-morandi-charcoal font-medium">捷運市政府站</span>，車程約 10～15 分鐘即可抵達。
+                                            搭乘臺鐵至 <span class="no-wrap text-morandi-charcoal font-medium">嘉義火車站</span>，於後站轉乘 <span class="no-wrap text-morandi-charcoal font-medium">嘉義客運 BRT</span>（<span class="no-wrap">7211</span> / <span class="no-wrap">7212</span> 路線）至 <span class="no-wrap text-morandi-charcoal font-medium">高鐵嘉義站</span> 或 <span class="no-wrap text-morandi-charcoal font-medium">故宮南院站</span> 下車即可抵達。
                                         </p>
                                     </div>
                                 </div>
@@ -593,177 +568,7 @@
         </div>
     </section>
 
-    <!-- 5. 出席回函表單 (RSVP Form with Bilingual Labels & Pure Chinese Dropdown Options) -->
-    <section id="rsvp" class="py-16 sm:py-24 px-4 sm:px-6 bg-morandi-ivory">
-        <div class="max-w-xl mx-auto reveal-up">
-            <!-- 區塊標題 -->
-            <div class="text-center mb-10">
-                <span class="font-en uppercase tracking-[0.3em] text-xs sm:text-sm text-morandi-sage font-semibold block mb-2">
-                    Répondez S'il Vous Plaît
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-medium tracking-[0.2em] text-morandi-charcoal mb-3">
-                    出席回函
-                </h2>
-                <p class="text-xs sm:text-sm text-morandi-muted tracking-wider">
-                    敬請於 <span class="text-morandi-goldDark font-medium no-wrap">2027年2月6日</span> 前填寫回覆，以便為您安排席次
-                </p>
-            </div>
-
-            <!-- V-Card 表單卡片 -->
-            <div class="v-card p-6 sm:p-10">
-                <form id="rsvp-form" class="space-y-5" novalidate>
-                    
-                    <!-- 欄位 1：姓名 NAME -->
-                    <div>
-                        <label for="guest-name" class="block text-xs sm:text-sm font-medium text-morandi-charcoal tracking-wider mb-2">
-                            姓名 <span class="font-en text-xs uppercase tracking-[0.18em] text-morandi-goldDark ml-1">NAME</span>
-                            <span class="text-morandi-goldDark ml-0.5">*</span>
-                        </label>
-                        <input type="text" id="guest-name" name="name" required placeholder="請輸入您的全名"
-                               class="form-input w-full px-4 py-3 text-sm">
-                        <p id="error-name" class="hidden text-xs text-rose-600 mt-1.5">請填寫您的姓名</p>
-                    </div>
-
-                    <!-- 欄位 2：聯絡電話 PHONE -->
-                    <div>
-                        <label for="guest-phone" class="block text-xs sm:text-sm font-medium text-morandi-charcoal tracking-wider mb-2">
-                            聯絡電話 <span class="font-en text-xs uppercase tracking-[0.18em] text-morandi-goldDark ml-1">PHONE</span>
-                            <span class="text-morandi-goldDark ml-0.5">*</span>
-                        </label>
-                        <input type="tel" id="guest-phone" name="phone" required placeholder="例如：0912-345-678"
-                               class="form-input w-full px-4 py-3 text-sm">
-                        <p id="error-phone" class="hidden text-xs text-rose-600 mt-1.5">請填寫您的聯絡電話</p>
-                    </div>
-
-                    <!-- 欄位 3：賓客關係 RELATIONSHIP (下拉選項純中文) -->
-                    <div>
-                        <label for="guest-relation" class="block text-xs sm:text-sm font-medium text-morandi-charcoal tracking-wider mb-2">
-                            賓客關係 <span class="font-en text-xs uppercase tracking-[0.18em] text-morandi-goldDark ml-1">RELATIONSHIP</span>
-                        </label>
-                        <select id="guest-relation" name="relationship" class="form-input w-full px-4 py-3 text-sm">
-                            <option value="男方親友">男方親友</option>
-                            <option value="女方親友">女方親友</option>
-                            <option value="共同好友">共同好友</option>
-                            <option value="職場夥伴">職場夥伴</option>
-                        </select>
-                    </div>
-
-                    <!-- 欄位 4：出席狀態 ATTENDANCE (下拉選項純中文) -->
-                    <div>
-                        <label for="guest-attendance" class="block text-xs sm:text-sm font-medium text-morandi-charcoal tracking-wider mb-2">
-                            出席狀態 <span class="font-en text-xs uppercase tracking-[0.18em] text-morandi-goldDark ml-1">ATTENDANCE</span>
-                        </label>
-                        <select id="guest-attendance" name="attendance" class="form-input w-full px-4 py-3 text-sm">
-                            <option value="準時出席，共襄盛舉">準時出席，共襄盛舉</option>
-                            <option value="很遺憾無法到場，獻上祝福">很遺憾無法到場，獻上祝福</option>
-                            <option value="尚未確定，確認後通知">尚未確定，確認後通知</option>
-                        </select>
-                    </div>
-
-                    <!-- 出席細節動態區塊（若選擇無法到場可自動淡化或仍保留彈性填寫） -->
-                    <div id="attending-details" class="space-y-5 pt-1 transition-opacity duration-300">
-                        <!-- 欄位 5：出席人數 GUESTS (下拉選項純中文) -->
-                        <div>
-                            <label for="guest-count" class="block text-xs sm:text-sm font-medium text-morandi-charcoal tracking-wider mb-2">
-                                出席人數 <span class="font-en text-xs uppercase tracking-[0.18em] text-morandi-goldDark ml-1">GUESTS</span>
-                            </label>
-                            <select id="guest-count" name="guests" class="form-input w-full px-4 py-3 text-sm">
-                                <option value="1 位大人">1 位大人</option>
-                                <option value="2 位大人">2 位大人</option>
-                                <option value="2 位大人 + 1 位兒童">2 位大人 + 1 位兒童</option>
-                                <option value="3 位大人以上">3 位大人以上</option>
-                            </select>
-                        </div>
-
-                        <!-- 欄位 6：飲食習慣 DIETARY (下拉選項純中文) -->
-                        <div>
-                            <label for="guest-dietary" class="block text-xs sm:text-sm font-medium text-morandi-charcoal tracking-wider mb-2">
-                                飲食習慣 <span class="font-en text-xs uppercase tracking-[0.18em] text-morandi-goldDark ml-1">DIETARY</span>
-                            </label>
-                            <select id="guest-dietary" name="dietary" class="form-input w-full px-4 py-3 text-sm">
-                                <option value="葷食（一般餐點）">葷食（一般餐點）</option>
-                                <option value="蛋奶素">蛋奶素</option>
-                                <option value="全素">全素</option>
-                                <option value="不吃牛肉">不吃牛肉</option>
-                                <option value="海鮮過敏">海鮮過敏</option>
-                            </select>
-                        </div>
-
-                        <!-- 欄位 7：兒童座椅 BABY CHAIR (下拉選項純中文) -->
-                        <div>
-                            <label for="guest-chair" class="block text-xs sm:text-sm font-medium text-morandi-charcoal tracking-wider mb-2">
-                                兒童座椅 <span class="font-en text-xs uppercase tracking-[0.18em] text-morandi-goldDark ml-1">BABY CHAIR</span>
-                            </label>
-                            <select id="guest-chair" name="babyChair" class="form-input w-full px-4 py-3 text-sm">
-                                <option value="不需要">不需要</option>
-                                <option value="需要 1 張">需要 1 張</option>
-                                <option value="需要 2 張">需要 2 張</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <!-- 欄位 8：喜帖寄送方式 INVITATION (下拉選項純中文) -->
-                    <div>
-                        <label for="guest-invitation" class="block text-xs sm:text-sm font-medium text-morandi-charcoal tracking-wider mb-2">
-                            喜帖寄送方式 <span class="font-en text-xs uppercase tracking-[0.18em] text-morandi-goldDark ml-1">INVITATION</span>
-                        </label>
-                        <select id="guest-invitation" name="invitation" class="form-input w-full px-4 py-3 text-sm">
-                            <option value="電子喜帖即可（環保愛地球）">電子喜帖即可（環保愛地球）</option>
-                            <option value="需要紙本喜帖（請於備註填寫地址）">需要紙本喜帖（請於備註填寫地址）</option>
-                        </select>
-                    </div>
-
-                    <!-- 欄位 9：給新人的祝福與備註 MESSAGE -->
-                    <div>
-                        <label for="guest-message" class="block text-xs sm:text-sm font-medium text-morandi-charcoal tracking-wider mb-2">
-                            給新人的祝福與備註 <span class="font-en text-xs uppercase tracking-[0.18em] text-morandi-goldDark ml-1">MESSAGE</span>
-                        </label>
-                        <textarea id="guest-message" name="message" rows="3" placeholder="想對琮普與珮驊說的話，或紙本喜帖收件地址..."
-                                  class="form-input w-full px-4 py-3 text-sm resize-none"></textarea>
-                    </div>
-
-                    <!-- 送出按鈕 -->
-                    <div class="pt-3">
-                        <button type="submit"
-                                class="w-full py-3.5 px-6 rounded-full bg-morandi-gold hover:bg-morandi-goldDark text-white font-medium tracking-[0.25em] text-sm shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2">
-                            <span>送出出席回函</span>
-                            <span class="font-en uppercase tracking-widest text-xs opacity-90">SUBMIT</span>
-                        </button>
-                    </div>
-                </form>
-
-                <!-- 表單送出成功後的質感感謝卡片 (預設隱藏) -->
-                <div id="rsvp-success" class="hidden text-center py-6 space-y-5">
-                    <div class="w-14 h-14 rounded-full bg-morandi-sage/20 text-morandi-sageDark flex items-center justify-center mx-auto">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                        </svg>
-                    </div>
-                    <div>
-                        <p class="font-en italic text-2xl text-morandi-goldDark">Thank You!</p>
-                        <h3 class="text-xl font-medium tracking-widest text-morandi-charcoal mt-1">
-                            已收到您的出席回函
-                        </h3>
-                        <p class="text-xs sm:text-sm text-morandi-muted mt-2 leading-relaxed">
-                            感謝您的回覆，<span class="no-wrap">胡琮普</span> 與 <span class="no-wrap">黃珮驊</span> 期待在 <span class="no-wrap">2027年3月6日</span> 與您相見！
-                        </p>
-                    </div>
-
-                    <!-- 回覆摘要框 -->
-                    <div id="rsvp-summary" class="text-left bg-morandi-ivory rounded-2xl p-5 border border-morandi-gold/25 text-xs sm:text-sm space-y-2 text-morandi-charcoal">
-                        <!-- 由 JS 動態填入摘要 -->
-                    </div>
-
-                    <button type="button" id="edit-rsvp-btn"
-                            class="inline-block text-xs tracking-widest text-morandi-sageDark hover:text-morandi-charcoal underline underline-offset-4 pt-2 transition-colors">
-                        重新修改回函內容
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. 頁尾 (Footer) -->
+    <!-- 5. 頁尾 (Footer) -->
     <footer class="py-14 px-4 bg-morandi-linen border-t border-morandi-gold/20 text-center">
         <div class="max-w-xl mx-auto space-y-3">
             <p class="font-en italic text-3xl sm:text-4xl text-morandi-charcoal tracking-wider">
@@ -795,8 +600,8 @@
                 }
             }, { passive: true });
 
-            // 2. 婚禮倒數計時器 (目標時間：2027年3月6日 中午 12:00 台灣時間 UTC+8)
-            const targetDate = new Date('2027-03-06T12:00:00+08:00').getTime();
+            // 2. 婚禮倒數計時器 (目標時間：2027年3月6日 上午 11:00 入場，台灣時間 UTC+8)
+            const targetDate = new Date('2027-03-06T11:00:00+08:00').getTime();
             const elDays = document.getElementById('cd-days');
             const elHours = document.getElementById('cd-hours');
             const elMins = document.getElementById('cd-mins');
@@ -848,99 +653,7 @@
                 });
             });
 
-            // 4. 出席狀態連動細節欄位顯示
-            const attendanceSelect = document.getElementById('guest-attendance');
-            const attendingDetails = document.getElementById('attending-details');
-            attendanceSelect.addEventListener('change', (e) => {
-                if (e.target.value === '很遺憾無法到場，獻上祝福') {
-                    attendingDetails.style.opacity = '0.45';
-                } else {
-                    attendingDetails.style.opacity = '1';
-                }
-            });
-
-            // 5. RSVP 表單驗證與送出互動
-            const rsvpForm = document.getElementById('rsvp-form');
-            const rsvpSuccess = document.getElementById('rsvp-success');
-            const rsvpSummary = document.getElementById('rsvp-summary');
-            const editRsvpBtn = document.getElementById('edit-rsvp-btn');
-
-            const nameInput = document.getElementById('guest-name');
-            const phoneInput = document.getElementById('guest-phone');
-            const errorName = document.getElementById('error-name');
-            const errorPhone = document.getElementById('error-phone');
-
-            rsvpForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                let isValid = true;
-
-                // 驗證姓名
-                if (!nameInput.value.trim()) {
-                    errorName.classList.remove('hidden');
-                    nameInput.classList.add('border-rose-400');
-                    isValid = false;
-                } else {
-                    errorName.classList.add('hidden');
-                    nameInput.classList.remove('border-rose-400');
-                }
-
-                // 驗證電話
-                if (!phoneInput.value.trim()) {
-                    errorPhone.classList.remove('hidden');
-                    phoneInput.classList.add('border-rose-400');
-                    isValid = false;
-                } else {
-                    errorPhone.classList.add('hidden');
-                    phoneInput.classList.remove('border-rose-400');
-                }
-
-                if (!isValid) return;
-
-                // 整理回覆摘要
-                const formData = new FormData(rsvpForm);
-                const summaryItems = [
-                    { label: '賓客姓名', value: formData.get('name') },
-                    { label: '聯絡電話', value: formData.get('phone') },
-                    { label: '賓客關係', value: formData.get('relationship') },
-                    { label: '出席狀態', value: formData.get('attendance') },
-                    { label: '出席人數', value: formData.get('guests') },
-                    { label: '飲食習慣', value: formData.get('dietary') },
-                    { label: '兒童座椅', value: formData.get('babyChair') },
-                    { label: '喜帖方式', value: formData.get('invitation') },
-                ];
-
-                const msg = formData.get('message').trim();
-                if (msg) {
-                    summaryItems.push({ label: '祝福備註', value: msg });
-                }
-
-                rsvpSummary.innerHTML = summaryItems.map(item => `
-                    <div class="flex justify-between gap-4 py-1 border-b border-morandi-gold/10 last:border-none">
-                        <span class="text-morandi-muted no-wrap">${item.label}</span>
-                        <span class="font-medium text-right break-words">${escapeHTML(item.value)}</span>
-                    </div>
-                `).join('');
-
-                // 切換至感謝畫面
-                rsvpForm.classList.add('hidden');
-                rsvpSuccess.classList.remove('hidden');
-                rsvpSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            });
-
-            // 重新編輯按鈕
-            editRsvpBtn.addEventListener('click', () => {
-                rsvpSuccess.classList.add('hidden');
-                rsvpForm.classList.remove('hidden');
-            });
-
-            // XSS 安全轉義函式
-            function escapeHTML(str) {
-                const div = document.createElement('div');
-                div.textContent = str;
-                return div.innerHTML;
-            }
-
-            // 6. 滾動淡入動畫 (Intersection Observer)
+            // 4. 滾動淡入動畫 (Intersection Observer)
             const revealElements = document.querySelectorAll('.reveal-up');
             const revealObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
