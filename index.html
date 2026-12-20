@@ -103,14 +103,6 @@
             height: 100%;
             object-fit: cover;
             object-position: center center;
-        /* 清晰主照片圖層：手機版滿版裁切並靠上對齊，電腦版完整呈現且靠上對齊 */
-        .hero-bg-sharp {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 15%;
             z-index: 1;
         }
 
@@ -120,18 +112,17 @@
             }
             .hero-bg-sharp {
                 object-fit: contain;
-                object-position: center top;
+                object-position: center center;
             }
         }
 
-        /* 底部往上漸層遮罩：上方保持清透不遮臉，下方加強對比確保文字清晰 */
+        /* 平衡柔和漸層遮罩：確保中央文字清晰可讀 */
         .hero-overlay {
             background: linear-gradient(
                 to bottom,
-                rgba(42, 38, 34, 0.08) 0%,
-                rgba(42, 38, 34, 0.0) 38%,
-                rgba(42, 38, 34, 0.52) 68%,
-                rgba(42, 38, 34, 0.78) 88%,
+                rgba(42, 38, 34, 0.35) 0%,
+                rgba(42, 38, 34, 0.42) 50%,
+                rgba(42, 38, 34, 0.62) 85%,
                 rgba(250, 248, 245, 1) 100%
             );
             z-index: 2;
@@ -245,7 +236,7 @@
     </header>
 
     <!-- 2. 首頁全螢幕封面區塊 (Full-Screen Hero) -->
-    <section id="top" class="hero-section flex flex-col justify-end items-center text-center px-4 pt-20 pb-8 sm:pb-10">
+    <section id="top" class="hero-section flex flex-col justify-center items-center text-center px-4 pt-20 pb-10">
         <!-- 電腦版柔焦環境背景層 -->
         <div class="hero-bg-blur" aria-hidden="true"></div>
         <!-- 清晰主視覺圖片層 -->
@@ -253,8 +244,8 @@
         <!-- Morandi 電影感漸層遮罩 -->
         <div class="hero-overlay absolute inset-0 pointer-events-none"></div>
 
-        <!-- 底部主視覺文字區塊（避開上方人物頭部） -->
-        <div class="relative z-10 w-full max-w-2xl mx-auto mt-auto pt-12 pb-6">
+        <!-- 中央主視覺文字區塊 -->
+        <div class="relative z-10 w-full max-w-2xl mx-auto my-auto py-8">
             <p class="font-en uppercase tracking-[0.35em] text-[11px] sm:text-xs text-white/90 drop-shadow mb-2">
                 Save The Date
             </p>
