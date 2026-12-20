@@ -296,29 +296,32 @@
                 Wedding Invitation
             </p>
             <div class="mt-6 sm:mt-8">
-                <!-- 3 欄等寬對齊：確保英文與中文的 & 皆置於水平正中央，且 Pu/胡琮普、Rosy/黃珮驊 各自垂直中心對齊 -->
-                <div class="grid items-center mx-auto max-w-md sm:max-w-lg" style="grid-template-columns: 1fr auto 1fr; gap: 0.25rem 0.75rem;">
-                    <!-- 第一列：英文名 -->
-                    <span class="font-en italic text-4xl sm:text-5xl md:text-6xl font-medium text-white tracking-wide drop-shadow-md justify-self-center text-center min-w-[96px]">
-                        Pu
-                    </span>
-                    <span class="font-en italic text-4xl sm:text-5xl md:text-6xl font-medium text-[#f0cfa8] drop-shadow-md justify-self-center text-center">
+                <!-- 3 欄緊湊排版：單一置中 & 由上下兩行共用，且 Pu/胡琮普、Rosy/黃珮驊 各自垂直中心對齊 -->
+                <div class="inline-grid items-center justify-items-center mx-auto" style="grid-template-columns: auto auto auto; column-gap: 0.5rem;">
+                    <!-- 左欄：Pu / 胡琮普 -->
+                    <div class="flex flex-col items-center">
+                        <span class="font-en italic text-4xl sm:text-5xl md:text-6xl font-medium text-white tracking-wide drop-shadow-md leading-none">
+                            Pu
+                        </span>
+                        <span class="text-sm sm:text-lg tracking-[0.22em] text-white font-light drop-shadow mt-1.5 pl-[0.22em] no-wrap">
+                            胡琮普
+                        </span>
+                    </div>
+
+                    <!-- 中欄：共用單一 & -->
+                    <span class="font-en italic text-4xl sm:text-5xl md:text-6xl font-medium text-[#f0cfa8] drop-shadow-md leading-none px-0.5 sm:px-1">
                         &amp;
-                    </span>
-                    <span class="font-en italic text-4xl sm:text-5xl md:text-6xl font-medium text-white tracking-wide drop-shadow-md justify-self-center text-center min-w-[96px]">
-                        Rosy
                     </span>
 
-                    <!-- 第二列：中文名 -->
-                    <span class="text-sm sm:text-lg tracking-[0.25em] text-white font-light drop-shadow justify-self-center text-center min-w-[96px] pl-[0.25em] no-wrap">
-                        胡琮普
-                    </span>
-                    <span class="font-en italic text-base sm:text-xl text-[#f0cfa8] drop-shadow justify-self-center text-center">
-                        &amp;
-                    </span>
-                    <span class="text-sm sm:text-lg tracking-[0.25em] text-white font-light drop-shadow justify-self-center text-center min-w-[96px] pl-[0.25em] no-wrap">
-                        黃珮驊
-                    </span>
+                    <!-- 右欄：Rosy / 黃珮驊 -->
+                    <div class="flex flex-col items-center">
+                        <span class="font-en italic text-4xl sm:text-5xl md:text-6xl font-medium text-white tracking-wide drop-shadow-md leading-none">
+                            Rosy
+                        </span>
+                        <span class="text-sm sm:text-lg tracking-[0.22em] text-white font-light drop-shadow mt-1.5 pl-[0.22em] no-wrap">
+                            黃珮驊
+                        </span>
+                    </div>
                 </div>
 
                 <p class="font-en text-base sm:text-lg tracking-[0.3em] text-white/95 font-medium mt-3 drop-shadow">
@@ -428,25 +431,25 @@
         <div class="max-w-3xl mx-auto px-4">
             <div id="photo-carousel" class="carousel-viewport relative w-full">
                 <div id="carousel-track" class="carousel-track">
-                    <!-- 照片 1 (可替換 src 網址) -->
+                    <!-- 照片 1 -->
                     <div class="carousel-slide" data-slide="0">
-                        <img src="https://i.postimg.cc/hvrmzzzX/PGF-9325.jpg" alt="婚紗照 1" loading="eager">
+                        <img src="https://i.postimg.cc/0Nwgx5vv/PGF-8650.jpg" alt="婚紗照 1" loading="eager">
                     </div>
-                    <!-- 照片 2 (請替換為您的婚紗照網址) -->
+                    <!-- 照片 2 -->
                     <div class="carousel-slide" data-slide="1">
-                        <img src="https://placehold.co/900x1200/e8dfd1/6e6a63?text=Photo+2" alt="婚紗照 2" loading="lazy">
+                        <img src="https://i.postimg.cc/x8FgcHGg/PGF-8723.jpg" alt="婚紗照 2" loading="lazy">
                     </div>
-                    <!-- 照片 3 (請替換為您的婚紗照網址) -->
+                    <!-- 照片 3 -->
                     <div class="carousel-slide" data-slide="2">
-                        <img src="https://placehold.co/1200x800/f3efe9/6e6a63?text=Photo+3" alt="婚紗照 3" loading="lazy">
+                        <img src="https://i.postimg.cc/5yHLKrLW/PGF-8993.jpg" alt="婚紗照 3" loading="lazy">
                     </div>
-                    <!-- 照片 4 (請替換為您的婚紗照網址) -->
+                    <!-- 照片 4 -->
                     <div class="carousel-slide" data-slide="3">
-                        <img src="https://placehold.co/900x1200/dfd0bc/6e6a63?text=Photo+4" alt="婚紗照 4" loading="lazy">
+                        <img src="https://i.postimg.cc/SRzYfMF1/PGF-9034.jpg" alt="婚紗照 4" loading="lazy">
                     </div>
-                    <!-- 照片 5 (請替換為您的婚紗照網址) -->
+                    <!-- 照片 5 -->
                     <div class="carousel-slide" data-slide="4">
-                        <img src="https://placehold.co/1200x800/d9e0dc/6e6a63?text=Photo+5" alt="婚紗照 5" loading="lazy">
+                        <img src="https://i.postimg.cc/zfXjS0d0/PGF-9469.jpg" alt="婚紗照 5" loading="lazy">
                     </div>
                 </div>
             </div>
