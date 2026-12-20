@@ -209,6 +209,54 @@
         .pulse-dot {
             animation: softPulse 3s infinite ease-in-out;
         }
+
+        /* 照片輪播：固定高度、無邊框、維持原始比例不裁切人物 */
+        .carousel-viewport {
+            height: 360px;
+            overflow: hidden;
+            touch-action: pan-y;
+        }
+        @media (min-width: 640px) {
+            .carousel-viewport {
+                height: 420px;
+            }
+        }
+        .carousel-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+            will-change: transform;
+        }
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .carousel-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+        .carousel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background-color: rgba(212, 163, 115, 0.35);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            padding: 0;
+        }
+        .carousel-dot.active {
+            background-color: #d4a373;
+            transform: scale(1.25);
+        }
     </style>
 </head>
 <body class="selection:bg-morandi-gold/25 selection:text-morandi-charcoal">
@@ -221,16 +269,13 @@
                 Pu<span class="text-morandi-gold mx-0.5">&amp;</span>Rosy
             </a>
 
-            <!-- 右側導航連結 (RWD 緊湊不換行，已移除出席回函) -->
-            <nav aria-label="主要導覽" class="flex items-center space-x-4 sm:space-x-8 text-xs sm:text-sm tracking-widest font-medium">
-                <a href="#about" class="text-morandi-charcoal hover:text-morandi-gold transition-colors py-2 no-wrap">
-            <!-- 右側導航連結 (RWD 緊湊不換行，僅保留關於我們與婚禮詳情) -->
+            <!-- 右側導航連結 (RWD 緊湊不換行) -->
             <nav aria-label="主要導覽" class="flex items-center space-x-5 sm:space-x-8 text-xs sm:text-sm tracking-widest font-medium">
-                <a href="#about" class="text-morandi-charcoal hover:text-morandi-gold transition-colors py-2 no-wrap">
-                    關於我們
+                <a href="#invitation" class="text-morandi-charcoal hover:text-morandi-gold transition-colors py-2 no-wrap">
+                    誠摯邀請
                 </a>
                 <a href="#details" class="text-morandi-charcoal hover:text-morandi-gold transition-colors py-2 no-wrap">
-                    婚禮詳情
+                    婚禮資訊
                 </a>
             </nav>
         </div>
@@ -248,31 +293,42 @@
         <!-- 上方主視覺文字區塊 (位於人物頭頂上方) -->
         <div class="relative z-10 w-full max-w-2xl mx-auto">
             <p class="font-en uppercase tracking-[0.35em] text-[10px] sm:text-xs text-white/90 drop-shadow">
-                Save The Date
+                Wedding Invitation
             </p>
             <div class="mt-6 sm:mt-8">
-                <h1 class="font-en italic text-4xl sm:text-5xl md:text-6xl font-medium text-white tracking-wide drop-shadow-md mb-2">
-                    Pu<span class="text-[#f0cfa8] mx-1">&amp;</span>Rosy
-                </h1>
-                
-                <div class="flex items-center justify-center gap-3 sm:gap-5 my-2">
-                    <span class="h-px w-8 sm:w-14 bg-white/60"></span>
-                    <p class="text-sm sm:text-lg tracking-[0.25em] text-white font-light drop-shadow">
-                        <span class="no-wrap">胡琮普</span>
-                        <span class="font-en italic mx-2 text-[#f0cfa8]">&amp;</span>
-                        <span class="no-wrap">黃珮驊</span>
-                    </p>
-                    <span class="h-px w-8 sm:w-14 bg-white/60"></span>
+                <!-- 3 欄等寬對齊：確保英文與中文的 & 皆置於水平正中央，且 Pu/胡琮普、Rosy/黃珮驊 各自垂直中心對齊 -->
+                <div class="grid items-center mx-auto max-w-md sm:max-w-lg" style="grid-template-columns: 1fr auto 1fr; gap: 0.25rem 0.75rem;">
+                    <!-- 第一列：英文名 -->
+                    <span class="font-en italic text-4xl sm:text-5xl md:text-6xl font-medium text-white tracking-wide drop-shadow-md justify-self-center text-center min-w-[96px]">
+                        Pu
+                    </span>
+                    <span class="font-en italic text-4xl sm:text-5xl md:text-6xl font-medium text-[#f0cfa8] drop-shadow-md justify-self-center text-center">
+                        &amp;
+                    </span>
+                    <span class="font-en italic text-4xl sm:text-5xl md:text-6xl font-medium text-white tracking-wide drop-shadow-md justify-self-center text-center min-w-[96px]">
+                        Rosy
+                    </span>
+
+                    <!-- 第二列：中文名 -->
+                    <span class="text-sm sm:text-lg tracking-[0.25em] text-white font-light drop-shadow justify-self-center text-center min-w-[96px] pl-[0.25em] no-wrap">
+                        胡琮普
+                    </span>
+                    <span class="font-en italic text-base sm:text-xl text-[#f0cfa8] drop-shadow justify-self-center text-center">
+                        &amp;
+                    </span>
+                    <span class="text-sm sm:text-lg tracking-[0.25em] text-white font-light drop-shadow justify-self-center text-center min-w-[96px] pl-[0.25em] no-wrap">
+                        黃珮驊
+                    </span>
                 </div>
 
-                <p class="font-en text-base sm:text-lg tracking-[0.3em] text-white/95 font-medium mt-1.5 drop-shadow">
+                <p class="font-en text-base sm:text-lg tracking-[0.3em] text-white/95 font-medium mt-3 drop-shadow">
                     2027 . 03 . 06
                 </p>
             </div>
         </div>
 
         <!-- 底部向下滑動引導 -->
-        <a href="#about" class="relative z-10 mt-auto flex flex-col items-center text-morandi-charcoal/85 hover:text-morandi-gold transition-colors group">
+        <a href="#invitation" class="relative z-10 mt-auto flex flex-col items-center text-morandi-charcoal/85 hover:text-morandi-gold transition-colors group">
             <span class="font-en uppercase tracking-[0.28em] text-[11px] mb-1 font-semibold">Scroll Down</span>
             <svg class="w-5 h-5 animate-bounce text-morandi-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
@@ -280,15 +336,15 @@
         </a>
     </section>
 
-    <!-- 3. 關於我們 (Our Story) & 藝術感倒數計時器 -->
-    <section id="about" class="py-16 sm:py-24 px-4 sm:px-6 bg-morandi-ivory relative">
+    <!-- 3. 誠摯邀請 (A New Chapter) & 藝術感倒數計時器 -->
+    <section id="invitation" class="py-16 sm:py-24 px-4 sm:px-6 bg-morandi-ivory relative">
         <div class="max-w-3xl mx-auto text-center reveal-up">
             <!-- 區塊標題 -->
             <span class="font-en uppercase tracking-[0.3em] text-xs sm:text-sm text-morandi-sage font-semibold block mb-2">
-                Our Story &amp; Invitation
+                A New Chapter
             </span>
             <h2 class="text-2xl sm:text-3xl font-medium tracking-[0.2em] text-morandi-charcoal mb-6">
-                關於我們
+                誠摯邀請
             </h2>
             <div class="flex items-center justify-center gap-2 mb-8">
                 <span class="w-10 h-px bg-morandi-gold/40"></span>
@@ -296,18 +352,12 @@
                 <span class="w-10 h-px bg-morandi-gold/40"></span>
             </div>
 
-            <!-- 邀請詩句與故事 -->
-            <div class="space-y-4 text-sm sm:text-base leading-loose text-morandi-muted font-light max-w-xl mx-auto mb-14 px-2">
-                <p>
-                    在漫長而溫柔的時光裡，我們從並肩同行到彼此依賴，
-                    把平凡的日常釀成了最值得珍藏的風景。
-                </p>
-                <p>
-                    <span class="text-morandi-charcoal font-medium no-wrap">胡琮普</span> 與 
-                    <span class="text-morandi-charcoal font-medium no-wrap">黃珮驊</span> 
-                    謹定於 <span class="text-morandi-goldDark font-medium no-wrap">2027年3月6日</span> 舉行婚禮午宴。
-                    期盼在暖陽微風的春日午後，與生命中最重要的您相聚，共享這份喜悅與祝福。
-                </p>
+            <!-- 邀請詩句與文案 -->
+            <div class="space-y-2.5 text-sm sm:text-base leading-loose text-morandi-muted font-light max-w-xl mx-auto mb-14 px-2">
+                <p>一路走來，我們一起度過了許多平凡而珍貴的日常。</p>
+                <p>如今，我們即將攜手邁入人生的下一個篇章。</p>
+                <p>誠摯邀請您於 <span class="text-morandi-goldDark font-medium no-wrap">2027 年 3 月 6 日</span>，</p>
+                <p>與我們一同分享這份喜悅，留下美好的回憶。</p>
             </div>
 
             <!-- 藝術感倒數計時器 (Luminous Cards + 垂直細線分隔) -->
@@ -316,7 +366,7 @@
                     Counting Down to Forever
                 </p>
                 <p class="text-xs tracking-[0.2em] text-morandi-muted mb-7">
-                    距離 2027年3月6日 11:00 午宴入場還有
+                    距離我們的婚禮還有
                 </p>
 
                 <!-- 4 張獨立白色微光卡片 -->
@@ -373,16 +423,55 @@
         </div>
     </section>
 
-    <!-- 4. 婚禮詳情 (垂直 V-Card 設計 + Dress Code + 交通摺疊面板) -->
+    <!-- 3.5 照片輪播區塊 (無標題、無邊框、無說明文字、固定高度、手動切換) -->
+    <section aria-label="婚紗照片輪播" class="w-full py-10 sm:py-14 bg-morandi-ivory">
+        <div class="max-w-3xl mx-auto px-4">
+            <div id="photo-carousel" class="carousel-viewport relative w-full">
+                <div id="carousel-track" class="carousel-track">
+                    <!-- 照片 1 (可替換 src 網址) -->
+                    <div class="carousel-slide" data-slide="0">
+                        <img src="https://i.postimg.cc/hvrmzzzX/PGF-9325.jpg" alt="婚紗照 1" loading="eager">
+                    </div>
+                    <!-- 照片 2 (請替換為您的婚紗照網址) -->
+                    <div class="carousel-slide" data-slide="1">
+                        <img src="https://placehold.co/900x1200/e8dfd1/6e6a63?text=Photo+2" alt="婚紗照 2" loading="lazy">
+                    </div>
+                    <!-- 照片 3 (請替換為您的婚紗照網址) -->
+                    <div class="carousel-slide" data-slide="2">
+                        <img src="https://placehold.co/1200x800/f3efe9/6e6a63?text=Photo+3" alt="婚紗照 3" loading="lazy">
+                    </div>
+                    <!-- 照片 4 (請替換為您的婚紗照網址) -->
+                    <div class="carousel-slide" data-slide="3">
+                        <img src="https://placehold.co/900x1200/dfd0bc/6e6a63?text=Photo+4" alt="婚紗照 4" loading="lazy">
+                    </div>
+                    <!-- 照片 5 (請替換為您的婚紗照網址) -->
+                    <div class="carousel-slide" data-slide="4">
+                        <img src="https://placehold.co/1200x800/d9e0dc/6e6a63?text=Photo+5" alt="婚紗照 5" loading="lazy">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 個指示小圓點 -->
+            <div id="carousel-dots" class="flex items-center justify-center gap-3 mt-5" role="tablist" aria-label="照片切換">
+                <button type="button" class="carousel-dot active" data-index="0" aria-label="第 1 張照片" aria-selected="true"></button>
+                <button type="button" class="carousel-dot" data-index="1" aria-label="第 2 張照片" aria-selected="false"></button>
+                <button type="button" class="carousel-dot" data-index="2" aria-label="第 3 張照片" aria-selected="false"></button>
+                <button type="button" class="carousel-dot" data-index="3" aria-label="第 4 張照片" aria-selected="false"></button>
+                <button type="button" class="carousel-dot" data-index="4" aria-label="第 5 張照片" aria-selected="false"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 婚禮資訊 (垂直 V-Card 設計 + 交通摺疊面板) -->
     <section id="details" class="py-16 sm:py-24 px-4 sm:px-6 bg-morandi-linen/70 border-y border-morandi-gold/15">
         <div class="max-w-xl mx-auto">
             <!-- 區塊標題 -->
             <div class="text-center mb-12 reveal-up">
                 <span class="font-en uppercase tracking-[0.3em] text-xs sm:text-sm text-morandi-sage font-semibold block mb-2">
-                    Wedding Details
+                    The Wedding Banquet
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-medium tracking-[0.2em] text-morandi-charcoal mb-4">
-                    婚禮詳情
+                    婚禮資訊
                 </h2>
                 <div class="flex items-center justify-center gap-2">
                     <span class="w-10 h-px bg-morandi-gold/40"></span>
@@ -401,26 +490,21 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
                         </svg>
                     </div>
-                    <p class="font-en uppercase tracking-[0.25em] text-xs text-morandi-sage font-semibold mb-1">
-                        Ceremony &amp; Banquet
+                    <p class="font-en uppercase tracking-[0.25em] text-xs text-morandi-sage font-semibold mb-4">
+                        The Wedding Banquet
                     </p>
-                    <h3 class="text-xl font-medium tracking-[0.15em] text-morandi-charcoal mb-5">
-                        宴客時間與地點
-                    </h3>
 
                     <div class="space-y-3 text-sm sm:text-base text-morandi-charcoal">
                         <p class="font-medium text-base sm:text-lg tracking-wider text-morandi-goldDark">
                             <span class="no-wrap">2027年3月6日</span> <span class="no-wrap">（星期六）</span>
                         </p>
-                        <div class="inline-flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-4 text-xs sm:text-sm text-morandi-muted bg-morandi-ivory px-4 py-2.5 rounded-xl border border-morandi-gold/15">
-                            <span class="no-wrap">午宴 <strong class="text-morandi-charcoal font-medium">11:00</strong> 入場</span>
-                            <span class="hidden sm:inline text-morandi-gold">|</span>
-                            <span class="no-wrap"><strong class="text-morandi-charcoal font-medium">12:00</strong> 準時開席</span>
+                        <div class="inline-flex items-center justify-center text-xs sm:text-sm text-morandi-muted bg-morandi-ivory px-4 py-2.5 rounded-xl border border-morandi-gold/15">
+                            <span class="no-wrap">午宴 <strong class="text-morandi-charcoal font-medium">12:00</strong> 入席</span>
                         </div>
 
                         <div class="pt-4 border-t border-morandi-gold/15 mt-4 space-y-1.5">
                             <p class="text-base sm:text-lg font-medium tracking-wider text-morandi-charcoal">
-                                <span class="no-wrap">嘉義長榮文苑酒店</span> <span class="no-wrap">宴會廳</span>
+                                <span class="no-wrap">嘉義長榮文苑酒店</span>&nbsp;&nbsp;<span class="no-wrap">1F 宴會廳 (文苑廳)</span>
                             </p>
                             <p class="text-xs sm:text-sm text-morandi-muted">
                                 <span class="no-wrap">嘉義縣太保市故宮大道777號</span>
@@ -441,45 +525,7 @@
                     </div>
                 </article>
 
-                <!-- V-Card 2：穿搭指南 Dress Code (米色、杏色) -->
-                <article class="v-card p-7 sm:p-9 text-center reveal-up">
-                    <div class="w-12 h-12 rounded-full bg-morandi-sage/15 border border-morandi-sage/30 flex items-center justify-center mx-auto mb-4 text-morandi-sageDark">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
-                        </svg>
-                    </div>
-                    <p class="font-en uppercase tracking-[0.25em] text-xs text-morandi-sage font-semibold mb-1">
-                        Dress Code
-                    </p>
-                    <h3 class="text-xl font-medium tracking-[0.15em] text-morandi-charcoal mb-2">
-                        賓客穿搭色系
-                    </h3>
-                    <p class="text-base sm:text-lg font-medium text-morandi-goldDark tracking-widest mb-5">
-                        米色 ・ 杏色
-                    </p>
-
-                    <!-- 質感圓形色票視覺呈現 -->
-                    <div class="flex items-center justify-center gap-8 sm:gap-12 my-6">
-                        <!-- 米色 -->
-                        <div class="flex flex-col items-center">
-                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-inner border-2 border-white ring-1 ring-morandi-gold/30" style="background-color: #e8dfd1;"></div>
-                            <span class="text-xs font-medium text-morandi-charcoal mt-2.5 tracking-wider no-wrap">米色</span>
-                            <span class="font-en text-[11px] text-morandi-muted uppercase tracking-wider">Warm Beige</span>
-                        </div>
-                        <!-- 杏色 -->
-                        <div class="flex flex-col items-center">
-                            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-inner border-2 border-white ring-1 ring-morandi-gold/30" style="background-color: #e5c3a6;"></div>
-                            <span class="text-xs font-medium text-morandi-charcoal mt-2.5 tracking-wider no-wrap">杏色</span>
-                            <span class="font-en text-[11px] text-morandi-muted uppercase tracking-wider">Soft Apricot</span>
-                        </div>
-                    </div>
-
-                    <p class="text-xs sm:text-sm text-morandi-muted leading-relaxed max-w-md mx-auto">
-                        邀請您換上溫柔的<span class="text-morandi-charcoal font-medium no-wrap">米色</span>或<span class="text-morandi-charcoal font-medium no-wrap">杏色</span>服飾，與我們一同融入暖陽般的婚禮氛圍，留下最和諧美好的合影。
-                    </p>
-                </article>
-
-                <!-- V-Card 3：交通指引 (互動式摺疊面板 Accordion + 嚴格 no-wrap 優化) -->
+                <!-- V-Card 2：交通指引 (互動式摺疊面板 Accordion + 嚴格 no-wrap 優化) -->
                 <article id="transport-card" class="v-card p-6 sm:p-9 reveal-up scroll-mt-24">
                     <div class="text-center mb-6">
                         <div class="w-12 h-12 rounded-full bg-morandi-gold/12 border border-morandi-gold/30 flex items-center justify-center mx-auto mb-4 text-morandi-goldDark">
@@ -499,13 +545,13 @@
                     <!-- 摺疊式面板列表 (預設全部收合) -->
                     <div class="space-y-3" id="transport-accordion">
                         
-                        <!-- 摺疊項目 1：高鐵 / 接駁車 -->
+                        <!-- 摺疊項目 1：高鐵 -->
                         <div class="accordion-item rounded-2xl border border-morandi-gold/25 bg-morandi-ivory/80 overflow-hidden">
                             <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-morandi-gold/5 transition-colors" aria-expanded="false">
                                 <div class="flex items-center gap-3">
                                     <span class="w-2 h-2 rounded-full bg-morandi-sage"></span>
                                     <span class="text-sm sm:text-base font-medium text-morandi-charcoal tracking-wider">
-                                        高鐵 / 接駁車
+                                        高鐵
                                     </span>
                                 </div>
                                 <svg class="accordion-chevron w-4 h-4 text-morandi-goldDark flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -516,23 +562,23 @@
                                 <div class="accordion-inner">
                                     <div class="px-5 pb-5 pt-1 text-xs sm:text-sm text-morandi-muted leading-relaxed space-y-2.5 border-t border-morandi-gold/15">
                                         <p>
-                                            搭乘高鐵至 <span class="no-wrap text-morandi-charcoal font-medium">高鐵嘉義站</span>，轉乘計程車約 5 分鐘可達 <span class="no-wrap text-morandi-charcoal font-medium">嘉義長榮文苑酒店</span>。
+                                            ・轉乘計程車約 8 分鐘抵達 <span class="no-wrap text-morandi-charcoal font-medium">嘉義長榮文苑酒店</span>。
                                         </p>
                                         <p>
-                                            或於高鐵站轉乘 <span class="no-wrap text-morandi-charcoal font-medium">台灣好行故宮南院線</span>／<span class="no-wrap text-morandi-charcoal font-medium">嘉義客運 BRT</span> 至 <span class="no-wrap text-morandi-charcoal font-medium">故宮南院站</span> 下車，步行約 3 分鐘即可抵達飯店。
+                                            ・或由 <span class="no-wrap text-morandi-charcoal font-medium">高鐵嘉義站</span> <span class="no-wrap">2 號出口</span>轉乘 <span class="no-wrap text-morandi-charcoal font-medium">BRT 7212</span>、<span class="no-wrap text-morandi-charcoal font-medium">166</span>、<span class="no-wrap text-morandi-charcoal font-medium">7235</span> 等公車，至 <span class="no-wrap text-morandi-charcoal font-medium">故宮南院</span> 附近站點下車。
                                         </p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- 摺疊項目 2：自行開車與停車 -->
+                        <!-- 摺疊項目 2：自行開車 -->
                         <div class="accordion-item rounded-2xl border border-morandi-gold/25 bg-morandi-ivory/80 overflow-hidden">
                             <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-morandi-gold/5 transition-colors" aria-expanded="false">
                                 <div class="flex items-center gap-3">
                                     <span class="w-2 h-2 rounded-full bg-morandi-gold"></span>
                                     <span class="text-sm sm:text-base font-medium text-morandi-charcoal tracking-wider">
-                                        自行開車與停車
+                                        自行開車
                                     </span>
                                 </div>
                                 <svg class="accordion-chevron w-4 h-4 text-morandi-goldDark flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -541,42 +587,15 @@
                             </button>
                             <div class="accordion-content">
                                 <div class="accordion-inner">
-                                    <div class="px-5 pb-5 pt-1 text-xs sm:text-sm text-morandi-muted leading-relaxed space-y-3 border-t border-morandi-gold/15">
-                                        <div>
-                                            <p class="font-medium text-morandi-charcoal mb-1">・<span class="no-wrap">國道一號</span>（中山高）：</p>
-                                            <p>
-                                                下 <span class="no-wrap text-morandi-charcoal font-medium">嘉義交流道</span> 或 <span class="no-wrap text-morandi-charcoal font-medium">水上交流道</span> 往太保方向，行經 <span class="no-wrap text-morandi-charcoal font-medium">168縣道</span>（嘉朴公路）右轉 <span class="no-wrap text-morandi-charcoal font-medium">故宮大道</span> 即可抵達 <span class="no-wrap text-morandi-charcoal font-medium">嘉義縣太保市故宮大道777號</span>。
-                                            </p>
-                                        </div>
-                                        <div>
-                                            <p class="font-medium text-morandi-charcoal mb-1">・賓客專屬停車：</p>
-                                            <p>
-                                                <span class="no-wrap text-morandi-charcoal font-medium">嘉義長榮文苑酒店</span> 備有地下專屬停車場，供參與婚禮午宴之賓客免費停車。
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 摺疊項目 3：臺鐵轉乘 -->
-                        <div class="accordion-item rounded-2xl border border-morandi-gold/25 bg-morandi-ivory/80 overflow-hidden">
-                            <button type="button" class="accordion-trigger w-full px-5 py-4 flex items-center justify-between text-left hover:bg-morandi-gold/5 transition-colors" aria-expanded="false">
-                                <div class="flex items-center gap-3">
-                                    <span class="w-2 h-2 rounded-full bg-morandi-sage"></span>
-                                    <span class="text-sm sm:text-base font-medium text-morandi-charcoal tracking-wider">
-                                        臺鐵轉乘
-                                    </span>
-                                </div>
-                                <svg class="accordion-chevron w-4 h-4 text-morandi-goldDark flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                </svg>
-                            </button>
-                            <div class="accordion-content">
-                                <div class="accordion-inner">
-                                    <div class="px-5 pb-5 pt-1 text-xs sm:text-sm text-morandi-muted leading-relaxed space-y-2 border-t border-morandi-gold/15">
+                                    <div class="px-5 pb-5 pt-1 text-xs sm:text-sm text-morandi-muted leading-relaxed space-y-2.5 border-t border-morandi-gold/15">
                                         <p>
-                                            搭乘臺鐵至 <span class="no-wrap text-morandi-charcoal font-medium">臺鐵嘉義站</span>，於後站轉乘 <span class="no-wrap text-morandi-charcoal font-medium">嘉義客運 BRT</span>（<span class="no-wrap">7211</span> / <span class="no-wrap">7212</span> 路線）至 <span class="no-wrap text-morandi-charcoal font-medium">高鐵嘉義站</span> 或 <span class="no-wrap text-morandi-charcoal font-medium">故宮南院站</span> 下車即可抵達，亦可直接搭乘計程車前往。
+                                            ・<span class="font-medium text-morandi-charcoal no-wrap">國道一號南下：</span>由 <span class="no-wrap text-morandi-charcoal font-medium">嘉義交流道</span>（<span class="no-wrap">264 km</span>）下交流道，經 <span class="no-wrap text-morandi-charcoal font-medium">高鐵大道</span>（<span class="no-wrap">台 18 線</span>）及 <span class="no-wrap text-morandi-charcoal font-medium">故宮大道</span> 前往酒店。
+                                        </p>
+                                        <p>
+                                            ・<span class="font-medium text-morandi-charcoal no-wrap">國道一號北上：</span>經 <span class="no-wrap text-morandi-charcoal font-medium">台 82 線</span>，由 <span class="no-wrap">14 號出口</span>下交流道，沿 <span class="no-wrap text-morandi-charcoal font-medium">嘉 45 鄉道</span> 前往酒店。
+                                        </p>
+                                        <p>
+                                            ・酒店設有地下停車場，提供婚宴賓客免費停車服務（停滿為止）。
                                         </p>
                                     </div>
                                 </div>
@@ -593,18 +612,11 @@
     <!-- 5. 頁尾 (Footer) -->
     <footer class="py-14 px-4 bg-morandi-linen border-t border-morandi-gold/20 text-center">
         <div class="max-w-xl mx-auto space-y-3">
-            <p class="font-en italic text-3xl sm:text-4xl text-morandi-charcoal tracking-wider">
-                Pu<span class="text-morandi-gold mx-0.5">&amp;</span>Rosy
+            <p class="text-xl sm:text-2xl font-medium tracking-[0.25em] text-morandi-charcoal">
+                <span class="no-wrap">琮普</span> <span class="font-en italic text-morandi-gold mx-1">&amp;</span> <span class="no-wrap">珮驊</span>
             </p>
-            <p class="font-en text-sm sm:text-base tracking-[0.3em] text-morandi-goldDark font-medium">
-                2027 . 03 . 06
-            </p>
-            <div class="w-8 h-px bg-morandi-gold/40 mx-auto my-3"></div>
             <p class="text-xs sm:text-sm tracking-[0.2em] text-morandi-muted">
-                <span class="no-wrap">胡琮普</span> &amp; <span class="no-wrap">黃珮驊</span> 敬邀
-            </p>
-            <p class="font-en text-[11px] tracking-widest text-morandi-muted/70 pt-4">
-                Crafted with Love for Pu &amp; Rosy Wedding
+                期待與您共度這美好的一日
             </p>
         </div>
     </footer>
@@ -622,8 +634,8 @@
                 }
             }, { passive: true });
 
-            // 2. 婚禮倒數計時器 (目標時間：2027年3月6日 上午 11:00 入場，台灣時間 UTC+8)
-            const targetDate = new Date('2027-03-06T11:00:00+08:00').getTime();
+            // 2. 婚禮倒數計時器 (目標時間：2027/03/06 12:00 台灣時間 UTC+8)
+            const targetDate = new Date('2027-03-06T12:00:00+08:00').getTime();
             const elDays = document.getElementById('cd-days');
             const elHours = document.getElementById('cd-hours');
             const elMins = document.getElementById('cd-mins');
@@ -687,6 +699,48 @@
             }, { threshold: 0.12 });
 
             revealElements.forEach(el => revealObserver.observe(el));
+
+            // 5. 照片輪播 (不自動播放；支援手機左右滑動與點擊圓點切換)
+            const carousel = document.getElementById('photo-carousel');
+            const track = document.getElementById('carousel-track');
+            const dots = document.querySelectorAll('.carousel-dot');
+            const totalSlides = dots.length;
+            let currentSlide = 0;
+
+            function goToSlide(index) {
+                currentSlide = Math.max(0, Math.min(index, totalSlides - 1));
+                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                dots.forEach((dot, i) => {
+                    const isActive = i === currentSlide;
+                    dot.classList.toggle('active', isActive);
+                    dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                });
+            }
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const index = parseInt(dot.getAttribute('data-index'), 10);
+                    goToSlide(index);
+                });
+            });
+
+            // 手機版觸控左右滑動
+            let startX = 0;
+            let endX = 0;
+            carousel.addEventListener('touchstart', (e) => {
+                startX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            carousel.addEventListener('touchend', (e) => {
+                endX = e.changedTouches[0].screenX;
+                const diff = startX - endX;
+                if (Math.abs(diff) > 40) {
+                    if (diff > 0 && currentSlide < totalSlides - 1) {
+                        goToSlide(currentSlide + 1);
+                    } else if (diff < 0 && currentSlide > 0) {
+                        goToSlide(currentSlide - 1);
+                    }
+                }
+            }, { passive: true });
         });
     </script>
 </body>
