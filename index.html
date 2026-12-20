@@ -102,7 +102,7 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: center center;
+            object-position: center 65%;
             z-index: 1;
         }
 
@@ -112,17 +112,19 @@
             }
             .hero-bg-sharp {
                 object-fit: contain;
-                object-position: center center;
+                object-position: center bottom;
             }
         }
 
-        /* 平衡柔和漸層遮罩：確保中央文字清晰可讀 */
+        /* 柔和由上而下漸層遮罩：確保上方文字清晰可讀，中下段人物面部完全清楚 */
         .hero-overlay {
             background: linear-gradient(
                 to bottom,
-                rgba(42, 38, 34, 0.35) 0%,
-                rgba(42, 38, 34, 0.42) 50%,
-                rgba(42, 38, 34, 0.62) 85%,
+                rgba(42, 38, 34, 0.58) 0%,
+                rgba(42, 38, 34, 0.34) 24%,
+                rgba(42, 38, 34, 0.08) 46%,
+                rgba(42, 38, 34, 0.0) 70%,
+                rgba(250, 248, 245, 0.92) 94%,
                 rgba(250, 248, 245, 1) 100%
             );
             z-index: 2;
@@ -220,9 +222,6 @@
                 Pu<span class="text-morandi-gold mx-0.5">&amp;</span>Rosy
             </a>
 
-            <!-- 右側導航連結 (RWD 緊湊不換行，已移除出席回函) -->
-            <nav aria-label="主要導覽" class="flex items-center space-x-4 sm:space-x-8 text-xs sm:text-sm tracking-widest font-medium">
-                <a href="#about" class="text-morandi-charcoal hover:text-morandi-gold transition-colors py-2 no-wrap">
             <!-- 右側導航連結 (RWD 緊湊不換行，僅保留關於我們與婚禮詳情) -->
             <nav aria-label="主要導覽" class="flex items-center space-x-5 sm:space-x-8 text-xs sm:text-sm tracking-widest font-medium">
                 <a href="#about" class="text-morandi-charcoal hover:text-morandi-gold transition-colors py-2 no-wrap">
@@ -236,26 +235,26 @@
     </header>
 
     <!-- 2. 首頁全螢幕封面區塊 (Full-Screen Hero) -->
-    <section id="top" class="hero-section flex flex-col justify-center items-center text-center px-4 pt-20 pb-10">
+    <section id="top" class="hero-section flex flex-col justify-between items-center text-center px-4 pt-24 md:pt-28 pb-8">
         <!-- 電腦版柔焦環境背景層 -->
         <div class="hero-bg-blur" aria-hidden="true"></div>
         <!-- 清晰主視覺圖片層 -->
         <img src="https://i.postimg.cc/hvrmzzzX/PGF-9325.jpg" alt="胡琮普 & 黃珮驊 婚禮封面照" class="hero-bg-sharp">
-        <!-- Morandi 電影感漸層遮罩 -->
+        <!-- Morandi 由上而下電影感漸層遮罩 -->
         <div class="hero-overlay absolute inset-0 pointer-events-none"></div>
 
-        <!-- 中央主視覺文字區塊 -->
-        <div class="relative z-10 w-full max-w-2xl mx-auto my-auto py-8">
-            <p class="font-en uppercase tracking-[0.35em] text-[11px] sm:text-xs text-white/90 drop-shadow mb-2">
+        <!-- 上方主視覺文字區塊 (位於人物頭頂上方) -->
+        <div class="relative z-10 w-full max-w-2xl mx-auto">
+            <p class="font-en uppercase tracking-[0.35em] text-[10px] sm:text-xs text-white/90 drop-shadow mb-1.5">
                 Save The Date
             </p>
-            <h1 class="font-en italic text-5xl sm:text-6xl md:text-7xl font-medium text-white tracking-wide drop-shadow-md mb-3">
+            <h1 class="font-en italic text-4xl sm:text-5xl md:text-6xl font-medium text-white tracking-wide drop-shadow-md mb-2">
                 Pu<span class="text-[#f0cfa8] mx-1">&amp;</span>Rosy
             </h1>
             
-            <div class="flex items-center justify-center gap-3 sm:gap-5 my-3">
+            <div class="flex items-center justify-center gap-3 sm:gap-5 my-2">
                 <span class="h-px w-8 sm:w-14 bg-white/60"></span>
-                <p class="text-base sm:text-xl tracking-[0.25em] text-white font-light drop-shadow">
+                <p class="text-sm sm:text-lg tracking-[0.25em] text-white font-light drop-shadow">
                     <span class="no-wrap">胡琮普</span>
                     <span class="font-en italic mx-2 text-[#f0cfa8]">&amp;</span>
                     <span class="no-wrap">黃珮驊</span>
@@ -263,10 +262,10 @@
                 <span class="h-px w-8 sm:w-14 bg-white/60"></span>
             </div>
 
-            <p class="font-en text-lg sm:text-xl tracking-[0.3em] text-white/95 font-medium mt-2 drop-shadow">
+            <p class="font-en text-base sm:text-lg tracking-[0.3em] text-white/95 font-medium mt-1.5 drop-shadow">
                 2027 . 03 . 06
             </p>
-            <p class="text-xs sm:text-sm tracking-[0.2em] text-white/85 mt-1.5 font-light drop-shadow">
+            <p class="text-[11px] sm:text-xs tracking-[0.2em] text-white/85 mt-1 font-light drop-shadow">
                 誠摯邀請您見證我們人生中最溫柔的篇章
             </p>
         </div>
