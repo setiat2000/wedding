@@ -292,6 +292,15 @@
         .carousel-nav-btn:active {
             transform: translateY(-50%) scale(0.96);
         }
+
+        /* 圖片防下載與防長按儲存保護 */
+        img {
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-user-drag: none;
+            -webkit-touch-callout: none;
+            pointer-events: none;
+        }
     </style>
 </head>
 <body class="selection:bg-morandi-gold/25 selection:text-morandi-charcoal">
@@ -321,7 +330,7 @@
         <!-- 電腦版柔焦環境背景層 -->
         <div class="hero-bg-blur" aria-hidden="true"></div>
         <!-- 清晰主視覺圖片層 -->
-        <img src="https://i.postimg.cc/hvrmzzzX/PGF-9325.jpg" alt="胡琮普 & 黃珮驊 婚禮封面照" class="hero-bg-sharp">
+        <img src="https://i.postimg.cc/hvrmzzzX/PGF-9325.jpg" alt="胡琮普 & 黃珮驊 婚禮封面照" class="hero-bg-sharp" draggable="false">
         <!-- Morandi 頂部柔和漸層遮罩 -->
         <div class="hero-overlay absolute inset-0 pointer-events-none"></div>
 
@@ -468,23 +477,23 @@
                 <div id="carousel-track" class="carousel-track">
                     <!-- 照片 1 -->
                     <div class="carousel-slide" data-slide="0">
-                        <img src="https://i.postimg.cc/0Nwgx5vv/PGF-8650.jpg" alt="婚紗照 1" loading="eager">
+                        <img src="https://i.postimg.cc/0Nwgx5vv/PGF-8650.jpg" alt="婚紗照 1" loading="eager" draggable="false">
                     </div>
                     <!-- 照片 2 -->
                     <div class="carousel-slide" data-slide="1">
-                        <img src="https://i.postimg.cc/x8FgcHGg/PGF-8723.jpg" alt="婚紗照 2" loading="lazy">
+                        <img src="https://i.postimg.cc/x8FgcHGg/PGF-8723.jpg" alt="婚紗照 2" loading="lazy" draggable="false">
                     </div>
                     <!-- 照片 3 -->
                     <div class="carousel-slide" data-slide="2">
-                        <img src="https://i.postimg.cc/5yHLKrLW/PGF-8993.jpg" alt="婚紗照 3" loading="lazy">
+                        <img src="https://i.postimg.cc/5yHLKrLW/PGF-8993.jpg" alt="婚紗照 3" loading="lazy" draggable="false">
                     </div>
                     <!-- 照片 4 -->
                     <div class="carousel-slide" data-slide="3">
-                        <img src="https://i.postimg.cc/SRzYfMF1/PGF-9034.jpg" alt="婚紗照 4" loading="lazy">
+                        <img src="https://i.postimg.cc/SRzYfMF1/PGF-9034.jpg" alt="婚紗照 4" loading="lazy" draggable="false">
                     </div>
                     <!-- 照片 5 -->
                     <div class="carousel-slide" data-slide="4">
-                        <img src="https://i.postimg.cc/zfXjS0d0/PGF-9469.jpg" alt="婚紗照 5" loading="lazy">
+                        <img src="https://i.postimg.cc/zfXjS0d0/PGF-9469.jpg" alt="婚紗照 5" loading="lazy" draggable="false">
                     </div>
                 </div>
 
@@ -807,6 +816,14 @@
                     }
                 }
             }, { passive: true });
+
+            // 6. 照片防下載／防右鍵／防拖曳保護
+            const heroSection = document.getElementById('top');
+            [heroSection, carousel].forEach(el => {
+                if (!el) return;
+                el.addEventListener('contextmenu', (e) => e.preventDefault());
+                el.addEventListener('dragstart', (e) => e.preventDefault());
+            });
         });
     </script>
 </body>
